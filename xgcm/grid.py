@@ -1723,7 +1723,7 @@ class Grid:
           logarithmically between 1D columns. Operates by applying `np.log`
           to the target and target data values prior to linear interpolation.
 
-        - 'conservative': Values are transformed while conserving the
+        - 'conservative': Values are conservatively remapped, preserving the
           integral of `da` along each 1D column. This method can be used
           with non-monotonic values of `target_data`. Currently this will
           only work with extensive quantities (like heat, mass, transport)

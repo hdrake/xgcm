@@ -53,6 +53,10 @@
   transient Zenodo timeout or 5xx error
   ([#808](https://github.com/xgcm/xgcm/pull/808)).
   By [Henri Drake](https://github.com/hdrake).
+- Docstrings and the multi-dimensional-target error message now call
+  `method="conservative"` "conservative remapping" rather than a "conservative
+  transformation", following the regrid/remap distinction of Griffies et al. (2020).
+  By [Henri Drake](https://github.com/hdrake).
 
 ### Bugfixes
 

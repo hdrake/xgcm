@@ -315,7 +315,7 @@ def transform(
     - 'log': Same as 'linear', but with values interpolated
       logarithmically between 1D columns. Operates by applying `np.log`
       to the target and target data values prior to linear interpolation.
-    - 'conservative': Values are transformed while conserving the
+    - 'conservative': Values are conservatively remapped, preserving the
       integral of `da` along each 1D column. This method can be used
       with non-monotonic values of `target_data`. Currently this will
       only work with extensive quantities (like heat, mass, transport)
@@ -371,7 +371,7 @@ def transform(
     -----
     - If `target` is multi-dimensional, you must specify `target_dim` explicitly.
     - If `target_dim` is not specified and `target_data` has no name, a default name "TRANSFORMED_DIMENSION" will be used for the transformed dimension.
-    - For `conservative` transformations, `target_data` must be located on cell bounds.
+    - For conservative remapping (`method='conservative'`), `target_data` must be located on cell bounds.
 
     """
 
@@ -470,7 +470,7 @@ def transform(
         if isinstance(target, xr.DataArray):
             if len(target.dims) > 1:
                 raise NotImplementedError(
-                    "Conservative transformation is not yet supported for multi-dimensional targets."
+                    "Conservative remapping is not yet supported for multi-dimensional targets."
                 )
 
         # the conservative method requires `target_data` to be on the `outer` coordinate.

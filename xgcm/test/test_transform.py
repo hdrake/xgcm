@@ -996,7 +996,7 @@ def test_mid_level_linear(linear_cases):
 
 @pytest.mark.skipif(numba is None, reason="numba required")
 def test_mid_level_conservative(conservative_cases):
-    """Test the conservative interpolations on the xarray wrapper level"""
+    """Test conservative remapping on the xarray wrapper level"""
     (
         source,
         grid_kwargs,
